@@ -510,6 +510,14 @@ picture > source {
   line-height: 1.4;
 }
 
+/* The tagline under "Made with AI". It is set as written, in sentence case, in the italic used for
+   the line under each album title. When it wraps, the two lines are kept near equal. */
+.id-tagline {
+  margin-top: 12px;
+  font: italic 400 21px/1.3 var(--body);
+  text-wrap: balance;
+}
+
 .id-about p {
   font-size: 15.5px;
   line-height: 1.5;
@@ -3595,6 +3603,13 @@ html:has(.home) body {
     margin-top: 0;
   }
 
+  /* The tagline keeps its place under the subheading, ahead of the introduction. */
+  .id-tagline {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    font-size: 18px;
+  }
+
   /* Films & Music: the introduction sits right under the heading, before the first screen.
      The links to the music services stay where they were, after it. */
   .hero-per {
@@ -3684,6 +3699,10 @@ html:has(.home) body {
 
   .id-roles {
     font-size: 1rem;
+  }
+
+  .id-tagline {
+    font-size: 16px;
   }
 }
 

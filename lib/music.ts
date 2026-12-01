@@ -69,6 +69,8 @@ export const maker = {
   name: "Srikanth Bellary",
   // Shown under the heading and on every album, track list, video and film.
   mark: "Made with AI",
+  // The tagline under that line, on the first screen only. His words, exactly: sentence case, with the period.
+  tagline: "Artistic vision meets engineering precision.",
   // The introduction, in his voice. It says "at work" and nothing more about the other page.
   intro:
     "I am a technologist who loves music and film. In my personal time, outside enterprise use cases, I use the AI skills I learned at work to make films and music. All of it is made with AI, with respect for the artists who bring a human touch to both.",
