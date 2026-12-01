@@ -11,7 +11,7 @@ Three pages, strictly separate:
 Rules that hold across the site:
 
 - Only a click on a Home button leads to a page. Home shows no previews, photos, lists or hints.
-- Neither page links to the other or mentions the other's content, in the page or in its metadata. The only way across is the Home link, then the other button.
+- Neither page links to the other or mentions the other's content, in the page or in its metadata. The only way across is the Home link, then the other button. One exception in wording: the Personal introduction says in one sentence what his work is. That introduction and the tagline above it are Srikanth's own text, approved word for word, and are not to be reworded.
 - The portrait is used on the Professional page only.
 - On the Personal page he is a technologist who makes films and music with AI in his personal time. His credit on the music is "Music Producer, Programmer and Lyricist" and on the short films "Created by Srikanth Bellary". He is never called an artist, singer, musician, filmmaker or director, on the page or in its metadata. The full rules are at the top of `lib/music.ts`.
 

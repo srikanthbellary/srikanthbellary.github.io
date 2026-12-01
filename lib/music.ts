@@ -1,7 +1,8 @@
 // Films & Music: the Personal page.
 //
-// The Personal page and the Professional page are strictly separate. Nothing in this file names the
-// other page or its content, and nothing here is imported by it.
+// The Personal page and the Professional page are strictly separate. Nothing in this file links to the
+// other page or describes its content, and nothing here is imported by it. The one sentence about his
+// work is in the introduction, in his own approved words (see `maker.intro`).
 //
 // The content comes from Srikanth's brief of Nov 24, 2026 ("Website Brief: Music & Film") and the
 // asset delivery of the same day. How he is described comes from his correction of Nov 25, 2026,
@@ -71,9 +72,10 @@ export const maker = {
   mark: "Made with AI",
   // The tagline under that line, on the first screen only. His words, exactly: sentence case, with the period.
   tagline: "Artistic vision meets engineering precision.",
-  // The introduction, in his voice. It says "at work" and nothing more about the other page.
+  // The introduction. Srikanth approved this text on Dec 1, 2026: it is used word for word and is not to be
+  // reworded. One sentence says what his work is; nothing here says he uses skills from that work.
   intro:
-    "I am a technologist who loves music and film. In my personal time, outside enterprise use cases, I use the AI skills I learned at work to make films and music. All of it is made with AI, with respect for the artists who bring a human touch to both.",
+    "I am a technologist who loves music and film. My work is building enterprise AI. Outside of it, AI lets me chase dreams I have carried for years: making my own songs and films. This is a personal passion, not a side business. All of it is made with AI, with respect for the artists who bring a human touch to both.",
   musicCredit,
   filmCredit,
   credits: `Both albums are made with AI. I am credited on them as ${musicCredit}.`,
