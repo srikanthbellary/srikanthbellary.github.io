@@ -69,6 +69,7 @@ export function PersonalHero() {
           <p className="id-roles">
             <span>{maker.mark}</span>
           </p>
+          <p className="id-tagline">{maker.tagline}</p>
         </div>
       </div>
 
