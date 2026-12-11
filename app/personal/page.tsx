@@ -6,7 +6,7 @@ import { SiteBar } from "@/components/SiteBar";
 import { SiteFoot } from "@/components/SiteFoot";
 import { Theater } from "@/components/Video";
 import { person } from "@/lib/content";
-import { maker } from "@/lib/music";
+import { maker, profile, profiles } from "@/lib/music";
 import { pageCopy, pageMetadata, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("personal");
@@ -26,7 +26,7 @@ const jsonLd = {
   name: maker.name,
   description: pageCopy.personal.description,
   url: new URL(pageCopy.personal.path, siteUrl).toString(),
-  sameAs: [maker.spotify, maker.appleMusic],
+  sameAs: profiles.map((item) => item.url),
 };
 
 // Films & Music, made with AI, and nothing else. This page links home, never to the other side.
@@ -38,7 +38,7 @@ export default function PersonalPage() {
       <a className="skip" href="#music">
         Skip to the albums
       </a>
-      <SiteBar name={person.name} sections={sections} cta={{ href: maker.spotify, label: "Listen", external: true }} />
+      <SiteBar name={person.name} sections={sections} cta={{ href: profile("Spotify"), label: "Listen", external: true }} />
       <main id="top">
         <PersonalHero />
         <Music />
@@ -46,7 +46,7 @@ export default function PersonalPage() {
         <Shorts />
         <Coming />
         <Films />
-        <SiteFoot />
+        <SiteFoot listen={profiles} />
       </main>
       <Theater />
       <RevealOnScroll />

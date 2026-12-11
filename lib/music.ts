@@ -20,19 +20,25 @@
 //   - Her Mood Swings is shown as "Coming 2027" only: no tracklist, audio or titles
 //   - music videos and films play from YouTube; only the silent loops and the images are hosted here
 //
+// Release day, Dec 11, 2026. Inkaa Kadha Migilundhi is out and Abhi Kahani Baaki Hai is dated Dec 18, 2026,
+// as Srikanth asked that day. Every link below was opened on the public page of its service and checked
+// against the album or his name. The track order was checked against the public Spotify album page.
+// Rules that came with that request:
+//   - no em dashes or en dashes in any new copy
+//   - never name an AI tool, model or vendor
+//   - not for this page: other songs or projects, costs, stream counts, ISRCs, file paths, folder names,
+//     or any date other than the release dates
+//
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
 /* —— Open points: each is one value to change when Srikanth decides —— */
 
 export const pending = {
-  /** The YouTube channel. Paste the channel URL here; until then the button reads "link to come". */
-  youtubeChannelUrl: null as string | null,
-
   /** The Hindi music video. Paste the YouTube id here once it is published; until then its slot reads "to come". */
   hindiVideoId: null as string | null,
 
-  /** Pre-save links, if he sets them up. Shown beside "Out Dec 11" / "Out Dec 18" when present. */
-  preSave: { ikm: null, akbh: null } as Record<string, string | null>,
+  /** A pre-save link for an album that is not out yet, if he sets one up. Shown beside its date when present. */
+  preSave: { akbh: null } as Record<string, string | null>,
 
   /**
    * The delivered Shorts carry lyric lines as burned-in captions, and the brief allows no lyrics.
@@ -42,8 +48,9 @@ export const pending = {
   shortsUseLoops: true,
 
   /**
-   * Track 3 of the Telugu album is spelled "Mounamga Unna" in the brief; its cover art reads "MOUNANGA UNNAA".
-   * The title below follows the brief. The cover (public/media/tracks/ikm-03) is shown only as a 42 px thumbnail.
+   * Track 3 of the Telugu album is "Mounamga Unna" in the brief and on the released album (checked on the
+   * public store pages, Dec 11, 2026). Its small cover art reads "MOUNANGA UNNAA"; that art is shown only
+   * as a 42 px thumbnail.
    */
 };
 
@@ -83,11 +90,31 @@ export const maker = {
     "The albums are one connected story. A love that ended without an ending, told in Telugu, answered by her side of the story in Hindi, then a whole album in her voice.",
   madeWith:
     "The songs are produced with AI music tools. The music videos are made with AI, with me as the on-screen subject.",
-  spotify: "https://open.spotify.com/artist/12F3zpzFJ7BmmNTMiIDfwQ",
-  appleMusic: "https://music.apple.com/us/artist/srikanth-bellary/6836423172",
-  // Album links arrive on release day. Until then each album card names the stores.
-  releaseDayStores: ["Spotify", "Apple Music", "YouTube Music", "JioSaavn", "Amazon Music"],
 } as const;
+
+/* Where the music is: his page on each service, in one fixed order.
+   The Music header and the foot of this page show all six. The other page shows none of them. */
+
+export type Service = "Spotify" | "Apple Music" | "YouTube Music" | "JioSaavn" | "Amazon Music" | "YouTube";
+export type ServiceLink = { service: Service; url: string };
+
+export const profiles: readonly ServiceLink[] = [
+  { service: "Spotify", url: "https://open.spotify.com/artist/12F3zpzFJ7BmmNTMiIDfwQ" },
+  { service: "Apple Music", url: "https://music.apple.com/us/artist/srikanth-bellary/6836423172" },
+  { service: "YouTube Music", url: "https://music.youtube.com/channel/UCPWI8vGhjRlKpqds2LVxnXA" },
+  { service: "JioSaavn", url: "https://www.jiosaavn.com/artist/srikanth-bellary-songs/3hv1kzEbVQ4_" },
+  { service: "Amazon Music", url: "https://music.amazon.com/artists/B0HS8HMQFQ" },
+  { service: "YouTube", url: "https://www.youtube.com/channel/UCA-dxp8moVqxdzijICpjV6g" },
+];
+
+export const profile = (service: Service): string => {
+  const found = profiles.find((item) => item.service === service);
+  if (!found) throw new Error(`No profile for ${service}`);
+  return found.url;
+};
+
+// The stores an album is released to. YouTube is where the videos are, so it is not one of them.
+const stores: readonly Service[] = ["Spotify", "Apple Music", "YouTube Music", "JioSaavn", "Amazon Music"];
 
 /* —— Albums —— */
 
@@ -102,6 +129,9 @@ export type Track = {
   credit?: string;
 };
 
+/** A link from an album to a store. `to` says where it lands: on the album, or on his page there. */
+export type StoreLink = ServiceLink & { to: "album" | "profile" };
+
 export type Album = {
   id: "ikm" | "akbh";
   chapter: string;
@@ -110,7 +140,14 @@ export type Album = {
   countWord: string;
   date: string;
   iso: string;
+  /** "out": released, with a button for each store. "coming": dated, with no links yet. */
+  status: "out" | "coming";
+  /** The status as the page words it. */
   out: string;
+  /** The stores, by name, for the line under an album that is still to come. */
+  stores: readonly Service[];
+  /** One link per store, once the album is out. */
+  links: readonly StoreLink[];
   meaning: string;
   short: string;
   detail?: string;
@@ -141,7 +178,22 @@ export const albums: Album[] = [
     countWord: "Ten songs",
     date: "Fri Dec 11, 2026",
     iso: "2026-12-11",
-    out: "Out Dec 11",
+    status: "out",
+    out: "Out now",
+    stores,
+    // Spotify, YouTube Music and Amazon Music open the album. Apple Music and JioSaavn open his page there,
+    // as Srikanth asked.
+    links: [
+      { service: "Spotify", to: "album", url: "https://open.spotify.com/album/3hlxXcpGLR9zmBDj1QBeZc" },
+      { service: "Apple Music", to: "profile", url: profile("Apple Music") },
+      {
+        service: "YouTube Music",
+        to: "album",
+        url: "https://music.youtube.com/playlist?list=OLAK5uy_mGnOBAC_EiZLfR_2wYsR4DKNT-24kTAUQ",
+      },
+      { service: "JioSaavn", to: "profile", url: profile("JioSaavn") },
+      { service: "Amazon Music", to: "album", url: "https://music.amazon.com/albums/B0HS8JLFC3" },
+    ],
     meaning: "The story isn’t over yet",
     short: "A love that ended without an ending. Ten songs, one story.",
     detail: "A cinematic rock album. It closes with her reply in Hindi.",
@@ -168,7 +220,10 @@ export const albums: Album[] = [
     countWord: "Eight songs",
     date: "Fri Dec 18, 2026",
     iso: "2026-12-18",
-    out: "Out Dec 18",
+    status: "coming",
+    out: "Coming Dec 18, 2026",
+    stores,
+    links: [],
     meaning: "The story still remains",
     short: "The story continues, in Hindi, with her side finally heard.",
     arc: "Answered in Hindi",
@@ -188,6 +243,9 @@ export const albums: Album[] = [
 ];
 
 export const [telugu, hindi] = albums;
+
+// The next album to come out, for the line at the top of the page. None once every album is out.
+export const nextRelease = albums.find((album) => album.status === "coming") ?? null;
 
 // The album cards run newest first, as the brief asks.
 export const albumsNewestFirst = [...albums].sort((a, b) => b.iso.localeCompare(a.iso));
