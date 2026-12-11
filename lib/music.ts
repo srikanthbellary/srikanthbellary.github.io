@@ -11,23 +11,30 @@
 //     an artist, recording artist, singer, musician, filmmaker or director, on the page or in its metadata
 //   - his credit on the music is "Music Producer, Programmer and Lyricist", as he lists it on Spotify
 //   - his credit on the short films is "Created by Srikanth Bellary", never "directed" or "generated"
-//   - the albums, track lists, videos and films are marked "Made with AI"
+//   - the videos and films are marked "Made with AI"; for how the songs are marked, see the music brief below
 // Rules from the brief that still hold:
 //   - titles exactly as spelled here: romanized Telugu and Hindi, English letters only
 //   - Nikhil Yadav is credited as lyricist on "Teri Baatein" only
 //   - no other artists or songs are named anywhere, including alt text
 //   - no lyrics
-//   - Her Mood Swings is shown as "Coming 2027" only: no tracklist, audio or titles
+//   - Her Mood Swings, the album, is shown as "Coming 2027" only: no tracklist or audio
 //   - music videos and films play from YouTube; only the silent loops and the images are hosted here
 //
-// Release day, Dec 11, 2026. Inkaa Kadha Migilundhi is out and Abhi Kahani Baaki Hai is dated Dec 18, 2026,
-// as Srikanth asked that day. Every link below was opened on the public page of its service and checked
-// against the album or his name. The track order was checked against the public Spotify album page.
-// Rules that came with that request:
+// The music brief of Dec 11, 2026, the day Inkaa Kadha Migilundhi came out. Its rules:
+//   - his name is always "Srikanth Bellary"
+//   - song titles exactly as the brief writes them
+//   - the track order follows the public Spotify album page where the two differ. They do: the page keeps
+//     the released order, with the brief's titles
+//   - only the links the brief gives: three album links, six profile links. Apple Music and JioSaavn have no
+//     album link yet, so those two buttons open his page there
+//   - every song is AI-assisted, and the words for that are "produced with AI tools". Never live musicians
+//     or a band
+//   - six singles from Her Mood Swings are listed with it, by title and date only (see `singles`)
+//   - the album that is out comes first
 //   - no em dashes or en dashes in any new copy
-//   - never name an AI tool, model or vendor
-//   - not for this page: other songs or projects, costs, stream counts, ISRCs, file paths, folder names,
-//     or any date other than the release dates
+//   - not for this page: other songs, albums or projects; costs, budgets, revenue, stream counts or ad spend;
+//     the name of an AI tool, model or vendor; ISRC codes, folder names or file paths; contact details the
+//     site does not already show; any release date other than the ones in the brief
 //
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
