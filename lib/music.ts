@@ -55,9 +55,9 @@ export const pending = {
   shortsUseLoops: true,
 
   /**
-   * Track 3 of the Telugu album is "Mounamga Unna" in the brief and on the released album (checked on the
-   * public store pages, Dec 11, 2026). Its small cover art reads "MOUNANGA UNNAA"; that art is shown only
-   * as a 42 px thumbnail.
+   * "Mounamga Unna" is spelled that way in the brief and on the released album (checked on the public store
+   * pages, Dec 11, 2026). Its small cover art reads "MOUNANGA UNNAA"; that art is shown only as a 42 px
+   * thumbnail.
    */
 };
 
@@ -155,8 +155,14 @@ export type Album = {
   stores: readonly Service[];
   /** One link per store, once the album is out. */
   links: readonly StoreLink[];
+  /** What the title means, and the line under it. The first screen shows these two. */
   meaning: string;
   short: string;
+  /**
+   * The album's tagline, word for word from the brief, as its two sentences.
+   * Where there is one, the album's card shows it in place of the two lines above.
+   */
+  tagline?: readonly [string, string];
   detail?: string;
   arc: string;
   cover: Art;
@@ -203,20 +209,27 @@ export const albums: Album[] = [
     ],
     meaning: "The story isn’t over yet",
     short: "A love that ended without an ending. Ten songs, one story.",
-    detail: "A cinematic rock album. It closes with her reply in Hindi.",
+    tagline: [
+      "“Inkaa Kadha Migilundhi” means “the story isn’t over yet”.",
+      "One story told across 10 songs, ending with her reply in Hindi.",
+    ],
+    detail: "A cinematic rock album.",
     arc: "Told in Telugu",
     cover: art("albums/ikm-cover", [320, 640, 1200], 1200, 1200),
+    // The titles are the brief's, word for word. The order is the released one, read from the public Spotify
+    // album page on Dec 11, 2026: the brief lists the same ten songs in another order and says to follow
+    // Spotify where the two differ. The number after each title is its place in the brief's list.
     tracks: tracks("ikm", [
-      "Inkaa Kadha Migilundhi",
-      "Nuvvu Cheppina Maatale",
-      "Mounamga Unna",
-      "Inkaa Kadha Migilundhi (Electric)",
-      "Ennaallaina Marchipolenu",
-      "Inkaa Kadha Migilundhi (Beats)",
-      "Nuvvu Cheppina Maatale (Mashup)",
-      "Inkaa Kadha Migilundhi (Extended)",
-      "Tum Samjhe Main Bhool Gayi (Her Response)",
-      "Inkaa Kadha Migilundhi (Her Version)",
+      "Inkaa Kadha Migilundhi (Telugu)", // 1
+      "Nuvvu Cheppina Maatale", // 6
+      "Mounamga Unna", // 8
+      "Inkaa Kadha Migilundhi (Electric)", // 3
+      "Ennaallaina Marchipolenu (Alt Version)", // 5
+      "Inkaa Kadha Migilundhi (Beats)", // 2
+      "Nuvvu Cheppina Maatale (Mashup)", // 7
+      "Inkaa Kadha Migilundhi (Extended)", // 4
+      "Tum Samjhe Main Bhool Gayi (Her Response) (Hindi)", // 10
+      "Inkaa Kadha Migilundhi (Her Version)", // 9
     ]),
   },
   {
@@ -304,10 +317,11 @@ const loopStandIns: [Album, number][] = [
   [hindi, 2],
 ];
 
+// Each is labelled with its album by number, not by language: the Telugu album holds one song in Hindi.
 export const shorts: Short[] = pending.shortsUseLoops
   ? loopStandIns.map(([album, index], i) => ({
       n: String(i + 1).padStart(2, "0"),
-      album: album.language,
+      album: `Album ${album.chapter}`,
       title: album.tracks[index].title,
       src: album.tracks[index].loop,
       still: album.tracks[index].still,

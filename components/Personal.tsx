@@ -191,9 +191,9 @@ function AlbumCard({ album }: { album: Album }) {
       <AlbumTracks album={album} note={maker.mark}>
         <Labels items={[`Album ${album.chapter}`, album.language, album.date]} />
         <h3>{album.title}</h3>
-        <p className="album-meaning">“{album.meaning}.”</p>
+        <p className="album-meaning">{album.tagline ? album.tagline[0] : `“${album.meaning}.”`}</p>
         <p className="album-line">
-          {album.short}
+          {album.tagline ? album.tagline[1] : album.short}
           {album.detail ? <span> {album.detail}</span> : null}
         </p>
         <p className="credit">
