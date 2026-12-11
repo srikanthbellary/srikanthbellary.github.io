@@ -221,8 +221,10 @@ export const albums: Album[] = [
     // The titles are the brief's, word for word. The order is the released one, read from the public Spotify
     // album page on Dec 11, 2026: the brief lists the same ten songs in another order and says to follow
     // Spotify where the two differ. The number after each title is its place in the brief's list.
+    // The brief's Language column, "Telugu" beside the first song and "Hindi" beside her response, is a note
+    // about the song and not part of its title.
     tracks: tracks("ikm", [
-      "Inkaa Kadha Migilundhi (Telugu)", // 1
+      "Inkaa Kadha Migilundhi", // 1
       "Nuvvu Cheppina Maatale", // 6
       "Mounamga Unna", // 8
       "Inkaa Kadha Migilundhi (Electric)", // 3
@@ -230,7 +232,7 @@ export const albums: Album[] = [
       "Inkaa Kadha Migilundhi (Beats)", // 2
       "Nuvvu Cheppina Maatale (Mashup)", // 7
       "Inkaa Kadha Migilundhi (Extended)", // 4
-      "Tum Samjhe Main Bhool Gayi (Her Response) (Hindi)", // 10
+      "Tum Samjhe Main Bhool Gayi (Her Response)", // 10
       "Inkaa Kadha Migilundhi (Her Version)", // 9
     ]),
   },
