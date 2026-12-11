@@ -1,7 +1,7 @@
 import { person } from "@/lib/content";
 import {
   albums,
-  albumsNewestFirst,
+  albumsByRelease,
   featuredVideo,
   films,
   maker,
@@ -10,6 +10,7 @@ import {
   pending,
   profiles,
   shorts,
+  singles,
   teaser,
   telugu,
   youtube,
@@ -188,16 +189,16 @@ function AlbumCard({ album }: { album: Album }) {
         <p className="album-out">{album.out}</p>
       </div>
 
-      <AlbumTracks album={album} note={maker.mark}>
+      <AlbumTracks album={album} note={maker.songMark}>
         <Labels items={[`Album ${album.chapter}`, album.language, album.date]} />
         <h3>{album.title}</h3>
-        <p className="album-meaning">“{album.meaning}.”</p>
+        <p className="album-meaning">{album.tagline ? album.tagline[0] : `“${album.meaning}.”`}</p>
         <p className="album-line">
-          {album.short}
+          {album.tagline ? album.tagline[1] : album.short}
           {album.detail ? <span> {album.detail}</span> : null}
         </p>
         <p className="credit">
-          <b>{maker.mark}</b>
+          <b>{maker.songMark}</b>
           <span>{maker.name}</span>
           <i>{maker.musicCredit}</i>
         </p>
@@ -300,7 +301,7 @@ export function Music() {
       </ol>
 
       <div className="albums">
-        {albumsNewestFirst.map((album) => (
+        {albumsByRelease.map((album) => (
           <AlbumCard album={album} key={album.id} />
         ))}
       </div>
@@ -376,7 +377,8 @@ export function Shorts() {
   );
 }
 
-/* —— Coming 2027: the name, the line and the art, nothing else —— */
+/* Coming 2027: the name, the line and the art. Under them, the singles that come out first:
+   the date and the title of each, nothing else. */
 
 export function Coming() {
   return (
@@ -393,6 +395,17 @@ export function Coming() {
         </div>
         <div className="coming-art">
           <Picture art={teaser.wide} sizes="(max-width: 900px) 92vw, 54vw" alt={`${teaser.title}: cover art`} />
+        </div>
+        <div className="singles">
+          <h4>Upcoming singles</h4>
+          <ol>
+            {singles.map((single) => (
+              <li key={single.title}>
+                <time dateTime={single.iso}>{single.date}</time>
+                <b>{single.title}</b>
+              </li>
+            ))}
+          </ol>
         </div>
       </article>
     </section>

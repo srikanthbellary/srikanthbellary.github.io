@@ -1157,7 +1157,9 @@ picture > source {
 
 .tracks summary {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 2px 16px;
   padding-bottom: 11px;
   border-bottom: 1px solid var(--line-2);
   font: 500 11px var(--mono);
@@ -1531,6 +1533,51 @@ picture > source {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The singles that come out before the album, under the teaser: the date and the title of each. */
+.singles {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 2.8vw, 38px) clamp(28px, 4.2vw, 60px) clamp(28px, 3.2vw, 44px);
+  border-top: 1px solid rgb(241 214 204 / 0.14);
+}
+
+.singles h4 {
+  font: 500 12px/1.3 var(--body);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.singles ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 20px;
+}
+
+.singles li {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(241 214 204 / 0.3);
+}
+
+.singles time {
+  font: 500 10.5px/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(241 214 204 / 0.62);
+}
+
+.singles b {
+  font: 500 17px/1.25 var(--body);
+  letter-spacing: -0.008em;
+  color: var(--blush);
+  text-wrap: balance;
 }
 
 /* Film */
@@ -3027,6 +3074,10 @@ html:has(.home) body {
     display: none;
   }
 
+  .singles ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .case {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -3443,6 +3494,29 @@ html:has(.home) body {
     letter-spacing: 0.05em;
   }
 
+  /* One single per row: its date, then its title. */
+  .singles {
+    gap: 16px;
+  }
+
+  .singles ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .singles li {
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 14px;
+    padding: 12px 0 13px;
+    border-top-color: rgb(241 214 204 / 0.18);
+  }
+
+  .singles b {
+    font-size: 16.5px;
+    text-wrap: wrap;
+  }
+
   .films-row,
   .case,
   .minis,
@@ -3754,6 +3828,12 @@ html:has(.home) body {
 
   .id-tagline {
     font-size: 16px;
+  }
+
+  /* The narrowest screens: each single's date sits over its title, so the title keeps the full width. */
+  .singles li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
   }
 }
 

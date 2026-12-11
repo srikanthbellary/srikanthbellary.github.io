@@ -11,23 +11,30 @@
 //     an artist, recording artist, singer, musician, filmmaker or director, on the page or in its metadata
 //   - his credit on the music is "Music Producer, Programmer and Lyricist", as he lists it on Spotify
 //   - his credit on the short films is "Created by Srikanth Bellary", never "directed" or "generated"
-//   - the albums, track lists, videos and films are marked "Made with AI"
+//   - the videos and films are marked "Made with AI"; for how the songs are marked, see the music brief below
 // Rules from the brief that still hold:
 //   - titles exactly as spelled here: romanized Telugu and Hindi, English letters only
 //   - Nikhil Yadav is credited as lyricist on "Teri Baatein" only
 //   - no other artists or songs are named anywhere, including alt text
 //   - no lyrics
-//   - Her Mood Swings is shown as "Coming 2027" only: no tracklist, audio or titles
+//   - Her Mood Swings, the album, is shown as "Coming 2027" only: no tracklist or audio
 //   - music videos and films play from YouTube; only the silent loops and the images are hosted here
 //
-// Release day, Dec 11, 2026. Inkaa Kadha Migilundhi is out and Abhi Kahani Baaki Hai is dated Dec 18, 2026,
-// as Srikanth asked that day. Every link below was opened on the public page of its service and checked
-// against the album or his name. The track order was checked against the public Spotify album page.
-// Rules that came with that request:
+// The music brief of Dec 11, 2026, the day Inkaa Kadha Migilundhi came out. Its rules:
+//   - his name is always "Srikanth Bellary"
+//   - song titles exactly as the brief writes them
+//   - the track order follows the public Spotify album page where the two differ. They do: the page keeps
+//     the released order, with the brief's titles
+//   - only the links the brief gives: three album links, six profile links. Apple Music and JioSaavn have no
+//     album link yet, so those two buttons open his page there
+//   - every song is AI-assisted, and the words for that are "produced with AI tools". Never live musicians
+//     or a band
+//   - six singles from Her Mood Swings are listed with it, by title and date only (see `singles`)
+//   - the album that is out comes first
 //   - no em dashes or en dashes in any new copy
-//   - never name an AI tool, model or vendor
-//   - not for this page: other songs or projects, costs, stream counts, ISRCs, file paths, folder names,
-//     or any date other than the release dates
+//   - not for this page: other songs, albums or projects; costs, budgets, revenue, stream counts or ad spend;
+//     the name of an AI tool, model or vendor; ISRC codes, folder names or file paths; contact details the
+//     site does not already show; any release date other than the ones in the brief
 //
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
@@ -48,9 +55,9 @@ export const pending = {
   shortsUseLoops: true,
 
   /**
-   * Track 3 of the Telugu album is "Mounamga Unna" in the brief and on the released album (checked on the
-   * public store pages, Dec 11, 2026). Its small cover art reads "MOUNANGA UNNAA"; that art is shown only
-   * as a 42 px thumbnail.
+   * "Mounamga Unna" is spelled that way in the brief and on the released album (checked on the public store
+   * pages, Dec 11, 2026). Its small cover art reads "MOUNANGA UNNAA"; that art is shown only as a 42 px
+   * thumbnail.
    */
 };
 
@@ -75,8 +82,10 @@ const filmCredit = "Created by Srikanth Bellary";
 
 export const maker = {
   name: "Srikanth Bellary",
-  // Shown under the heading and on every album, track list, video and film.
+  // Shown under the heading and on every video and film.
   mark: "Made with AI",
+  // Shown on every album and track list. The words are the brief's: every song is produced with AI tools.
+  songMark: "Produced with AI tools",
   // The tagline under that line, on the first screen only. His words, exactly: sentence case, with the period.
   tagline: "Artistic vision meets engineering precision.",
   // The introduction. Srikanth approved this text on Dec 1, 2026: it is used word for word and is not to be
@@ -85,14 +94,14 @@ export const maker = {
     "I am a technologist who loves music and film. My work is building enterprise AI. Outside of it, AI lets me chase dreams I have carried for years: making my own songs and films. This is a personal passion, not a side business. All of it is made with AI, with respect for the artists who bring a human touch to both.",
   musicCredit,
   filmCredit,
-  credits: `Both albums are made with AI. I am credited on them as ${musicCredit}.`,
+  credits: `Every song here is produced with AI tools. On the albums I am credited as ${musicCredit}.`,
   story:
     "The albums are one connected story. A love that ended without an ending, told in Telugu, answered by her side of the story in Hindi, then a whole album in her voice.",
   madeWith:
-    "The songs are produced with AI music tools. The music videos are made with AI, with me as the on-screen subject.",
+    "The songs are produced with AI tools. The music videos are made with AI, with me as the on-screen subject.",
 } as const;
 
-/* Where the music is: his page on each service, in one fixed order.
+/* Where the music is: his page on each service, in one fixed order. The addresses are the brief's.
    The Music header and the foot of this page show all six. The other page shows none of them. */
 
 export type Service = "Spotify" | "Apple Music" | "YouTube Music" | "JioSaavn" | "Amazon Music" | "YouTube";
@@ -102,7 +111,7 @@ export const profiles: readonly ServiceLink[] = [
   { service: "Spotify", url: "https://open.spotify.com/artist/12F3zpzFJ7BmmNTMiIDfwQ" },
   { service: "Apple Music", url: "https://music.apple.com/us/artist/srikanth-bellary/6836423172" },
   { service: "YouTube Music", url: "https://music.youtube.com/channel/UCPWI8vGhjRlKpqds2LVxnXA" },
-  { service: "JioSaavn", url: "https://www.jiosaavn.com/artist/srikanth-bellary-songs/3hv1kzEbVQ4_" },
+  { service: "JioSaavn", url: "https://www.jiosaavn.com/artist/srikanth-bellary/3hv1kzEbVQ4_" },
   { service: "Amazon Music", url: "https://music.amazon.com/artists/B0HS8HMQFQ" },
   { service: "YouTube", url: "https://www.youtube.com/channel/UCA-dxp8moVqxdzijICpjV6g" },
 ];
@@ -148,8 +157,14 @@ export type Album = {
   stores: readonly Service[];
   /** One link per store, once the album is out. */
   links: readonly StoreLink[];
+  /** What the title means, and the line under it. The first screen shows these two. */
   meaning: string;
   short: string;
+  /**
+   * The album's tagline, word for word from the brief, as its two sentences.
+   * Where there is one, the album's card shows it in place of the two lines above.
+   */
+  tagline?: readonly [string, string];
   detail?: string;
   arc: string;
   cover: Art;
@@ -182,7 +197,7 @@ export const albums: Album[] = [
     out: "Out now",
     stores,
     // Spotify, YouTube Music and Amazon Music open the album. Apple Music and JioSaavn open his page there,
-    // as Srikanth asked.
+    // as the brief says: neither has an album link yet.
     links: [
       { service: "Spotify", to: "album", url: "https://open.spotify.com/album/3hlxXcpGLR9zmBDj1QBeZc" },
       { service: "Apple Music", to: "profile", url: profile("Apple Music") },
@@ -196,20 +211,27 @@ export const albums: Album[] = [
     ],
     meaning: "The story isn’t over yet",
     short: "A love that ended without an ending. Ten songs, one story.",
-    detail: "A cinematic rock album. It closes with her reply in Hindi.",
+    tagline: [
+      "“Inkaa Kadha Migilundhi” means “the story isn’t over yet”.",
+      "One story told across 10 songs, ending with her reply in Hindi.",
+    ],
+    detail: "A cinematic rock album.",
     arc: "Told in Telugu",
     cover: art("albums/ikm-cover", [320, 640, 1200], 1200, 1200),
+    // The titles are the brief's, word for word. The order is the released one, read from the public Spotify
+    // album page on Dec 11, 2026: the brief lists the same ten songs in another order and says to follow
+    // Spotify where the two differ. The number after each title is its place in the brief's list.
     tracks: tracks("ikm", [
-      "Inkaa Kadha Migilundhi",
-      "Nuvvu Cheppina Maatale",
-      "Mounamga Unna",
-      "Inkaa Kadha Migilundhi (Electric)",
-      "Ennaallaina Marchipolenu",
-      "Inkaa Kadha Migilundhi (Beats)",
-      "Nuvvu Cheppina Maatale (Mashup)",
-      "Inkaa Kadha Migilundhi (Extended)",
-      "Tum Samjhe Main Bhool Gayi (Her Response)",
-      "Inkaa Kadha Migilundhi (Her Version)",
+      "Inkaa Kadha Migilundhi (Telugu)", // 1
+      "Nuvvu Cheppina Maatale", // 6
+      "Mounamga Unna", // 8
+      "Inkaa Kadha Migilundhi (Electric)", // 3
+      "Ennaallaina Marchipolenu (Alt Version)", // 5
+      "Inkaa Kadha Migilundhi (Beats)", // 2
+      "Nuvvu Cheppina Maatale (Mashup)", // 7
+      "Inkaa Kadha Migilundhi (Extended)", // 4
+      "Tum Samjhe Main Bhool Gayi (Her Response) (Hindi)", // 10
+      "Inkaa Kadha Migilundhi (Her Version)", // 9
     ]),
   },
   {
@@ -247,10 +269,10 @@ export const [telugu, hindi] = albums;
 // The next album to come out, for the line at the top of the page. None once every album is out.
 export const nextRelease = albums.find((album) => album.status === "coming") ?? null;
 
-// The album cards run newest first, as the brief asks.
-export const albumsNewestFirst = [...albums].sort((a, b) => b.iso.localeCompare(a.iso));
+// The album cards run in release order, so what is out comes before what is still to come.
+export const albumsByRelease = [...albums].sort((a, b) => a.iso.localeCompare(b.iso));
 
-// "Coming 2027" only: no tracklist, audio or song titles.
+// The album is shown as "Coming 2027" only: no tracklist or audio. Six of its songs come out first; see `singles`.
 export const teaser = {
   chapter: "03",
   title: "Her Mood Swings",
@@ -260,6 +282,21 @@ export const teaser = {
   cover: art("albums/hms-cover", [320, 640], 640, 640),
   wide: art("albums/hms-wide", [800, 1280, 2000], 2000, 1125),
 } as const;
+
+/* Upcoming singles.
+   The six singles from Her Mood Swings, exactly as the brief lists them: the date and the title, nothing else.
+   No covers, audio or links yet. They are shown with the "Coming 2027" teaser. */
+
+export type Single = { title: string; date: string; iso: string };
+
+export const singles: readonly Single[] = [
+  { date: "Dec 26, 2026", iso: "2026-12-26", title: "Sayanthram Velalo" },
+  { date: "Dec 30, 2026", iso: "2026-12-30", title: "Naalo Evaro" },
+  { date: "Jan 3, 2027", iso: "2027-01-03", title: "Nuvvu Edhuraithe Chaalu" },
+  { date: "Jan 3, 2027", iso: "2027-01-03", title: "Ayyayyo Emaindho" },
+  { date: "Jan 11, 2027", iso: "2027-01-11", title: "Nee Chupe" },
+  { date: "Jan 19, 2027", iso: "2027-01-19", title: "Vadhilipoku" },
+];
 
 /* —— Video —— */
 
@@ -297,10 +334,11 @@ const loopStandIns: [Album, number][] = [
   [hindi, 2],
 ];
 
+// Each is labelled with its album by number, not by language: the Telugu album holds one song in Hindi.
 export const shorts: Short[] = pending.shortsUseLoops
   ? loopStandIns.map(([album, index], i) => ({
       n: String(i + 1).padStart(2, "0"),
-      album: album.language,
+      album: `Album ${album.chapter}`,
       title: album.tracks[index].title,
       src: album.tracks[index].loop,
       still: album.tracks[index].still,
