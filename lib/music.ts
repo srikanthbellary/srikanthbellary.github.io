@@ -283,7 +283,7 @@ export const teaser = {
   wide: art("albums/hms-wide", [800, 1280, 2000], 2000, 1125),
 } as const;
 
-/* —— Upcoming singles ——
+/* Upcoming singles.
    The six singles from Her Mood Swings, exactly as the brief lists them: the date and the title, nothing else.
    No covers, audio or links yet. They are shown with the "Coming 2027" teaser. */
 

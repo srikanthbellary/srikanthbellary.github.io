@@ -377,8 +377,8 @@ export function Shorts() {
   );
 }
 
-/* —— Coming 2027: the name, the line and the art. Under them, the singles that come out first:
-   the date and the title of each, nothing else —— */
+/* Coming 2027: the name, the line and the art. Under them, the singles that come out first:
+   the date and the title of each, nothing else. */
 
 export function Coming() {
   return (
