@@ -1157,7 +1157,9 @@ picture > source {
 
 .tracks summary {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 2px 16px;
   padding-bottom: 11px;
   border-bottom: 1px solid var(--line-2);
   font: 500 11px var(--mono);

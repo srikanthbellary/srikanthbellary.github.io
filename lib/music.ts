@@ -82,8 +82,10 @@ const filmCredit = "Created by Srikanth Bellary";
 
 export const maker = {
   name: "Srikanth Bellary",
-  // Shown under the heading and on every album, track list, video and film.
+  // Shown under the heading and on every video and film.
   mark: "Made with AI",
+  // Shown on every album and track list. The words are the brief's: every song is produced with AI tools.
+  songMark: "Produced with AI tools",
   // The tagline under that line, on the first screen only. His words, exactly: sentence case, with the period.
   tagline: "Artistic vision meets engineering precision.",
   // The introduction. Srikanth approved this text on Dec 1, 2026: it is used word for word and is not to be
@@ -92,11 +94,11 @@ export const maker = {
     "I am a technologist who loves music and film. My work is building enterprise AI. Outside of it, AI lets me chase dreams I have carried for years: making my own songs and films. This is a personal passion, not a side business. All of it is made with AI, with respect for the artists who bring a human touch to both.",
   musicCredit,
   filmCredit,
-  credits: `Both albums are made with AI. I am credited on them as ${musicCredit}.`,
+  credits: `Every song here is produced with AI tools. On the albums I am credited as ${musicCredit}.`,
   story:
     "The albums are one connected story. A love that ended without an ending, told in Telugu, answered by her side of the story in Hindi, then a whole album in her voice.",
   madeWith:
-    "The songs are produced with AI music tools. The music videos are made with AI, with me as the on-screen subject.",
+    "The songs are produced with AI tools. The music videos are made with AI, with me as the on-screen subject.",
 } as const;
 
 /* Where the music is: his page on each service, in one fixed order. The addresses are the brief's.

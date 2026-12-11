@@ -189,7 +189,7 @@ function AlbumCard({ album }: { album: Album }) {
         <p className="album-out">{album.out}</p>
       </div>
 
-      <AlbumTracks album={album} note={maker.mark}>
+      <AlbumTracks album={album} note={maker.songMark}>
         <Labels items={[`Album ${album.chapter}`, album.language, album.date]} />
         <h3>{album.title}</h3>
         <p className="album-meaning">{album.tagline ? album.tagline[0] : `“${album.meaning}.”`}</p>
@@ -198,7 +198,7 @@ function AlbumCard({ album }: { album: Album }) {
           {album.detail ? <span> {album.detail}</span> : null}
         </p>
         <p className="credit">
-          <b>{maker.mark}</b>
+          <b>{maker.songMark}</b>
           <span>{maker.name}</span>
           <i>{maker.musicCredit}</i>
         </p>
