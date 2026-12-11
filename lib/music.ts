@@ -270,7 +270,7 @@ export const nextRelease = albums.find((album) => album.status === "coming") ?? 
 // The album cards run in release order, so what is out comes before what is still to come.
 export const albumsByRelease = [...albums].sort((a, b) => a.iso.localeCompare(b.iso));
 
-// "Coming 2027" only: no tracklist, audio or song titles.
+// The album is shown as "Coming 2027" only: no tracklist or audio. Six of its songs come out first; see `singles`.
 export const teaser = {
   chapter: "03",
   title: "Her Mood Swings",
@@ -280,6 +280,21 @@ export const teaser = {
   cover: art("albums/hms-cover", [320, 640], 640, 640),
   wide: art("albums/hms-wide", [800, 1280, 2000], 2000, 1125),
 } as const;
+
+/* —— Upcoming singles ——
+   The six singles from Her Mood Swings, exactly as the brief lists them: the date and the title, nothing else.
+   No covers, audio or links yet. They are shown with the "Coming 2027" teaser. */
+
+export type Single = { title: string; date: string; iso: string };
+
+export const singles: readonly Single[] = [
+  { date: "Dec 26, 2026", iso: "2026-12-26", title: "Sayanthram Velalo" },
+  { date: "Dec 30, 2026", iso: "2026-12-30", title: "Naalo Evaro" },
+  { date: "Jan 3, 2027", iso: "2027-01-03", title: "Nuvvu Edhuraithe Chaalu" },
+  { date: "Jan 3, 2027", iso: "2027-01-03", title: "Ayyayyo Emaindho" },
+  { date: "Jan 11, 2027", iso: "2027-01-11", title: "Nee Chupe" },
+  { date: "Jan 19, 2027", iso: "2027-01-19", title: "Vadhilipoku" },
+];
 
 /* —— Video —— */
 

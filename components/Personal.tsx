@@ -10,6 +10,7 @@ import {
   pending,
   profiles,
   shorts,
+  singles,
   teaser,
   telugu,
   youtube,
@@ -376,7 +377,8 @@ export function Shorts() {
   );
 }
 
-/* —— Coming 2027: the name, the line and the art, nothing else —— */
+/* —— Coming 2027: the name, the line and the art. Under them, the singles that come out first:
+   the date and the title of each, nothing else —— */
 
 export function Coming() {
   return (
@@ -393,6 +395,17 @@ export function Coming() {
         </div>
         <div className="coming-art">
           <Picture art={teaser.wide} sizes="(max-width: 900px) 92vw, 54vw" alt={`${teaser.title}: cover art`} />
+        </div>
+        <div className="singles">
+          <h4>Upcoming singles</h4>
+          <ol>
+            {singles.map((single) => (
+              <li key={single.title}>
+                <time dateTime={single.iso}>{single.date}</time>
+                <b>{single.title}</b>
+              </li>
+            ))}
+          </ol>
         </div>
       </article>
     </section>
