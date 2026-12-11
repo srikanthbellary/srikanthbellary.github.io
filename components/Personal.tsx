@@ -1,7 +1,7 @@
 import { person } from "@/lib/content";
 import {
   albums,
-  albumsNewestFirst,
+  albumsByRelease,
   featuredVideo,
   films,
   maker,
@@ -300,7 +300,7 @@ export function Music() {
       </ol>
 
       <div className="albums">
-        {albumsNewestFirst.map((album) => (
+        {albumsByRelease.map((album) => (
           <AlbumCard album={album} key={album.id} />
         ))}
       </div>

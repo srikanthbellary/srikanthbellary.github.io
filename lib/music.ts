@@ -267,8 +267,8 @@ export const [telugu, hindi] = albums;
 // The next album to come out, for the line at the top of the page. None once every album is out.
 export const nextRelease = albums.find((album) => album.status === "coming") ?? null;
 
-// The album cards run newest first, as the brief asks.
-export const albumsNewestFirst = [...albums].sort((a, b) => b.iso.localeCompare(a.iso));
+// The album cards run in release order, so what is out comes before what is still to come.
+export const albumsByRelease = [...albums].sort((a, b) => a.iso.localeCompare(b.iso));
 
 // "Coming 2027" only: no tracklist, audio or song titles.
 export const teaser = {
