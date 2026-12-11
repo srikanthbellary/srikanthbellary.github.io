@@ -99,7 +99,7 @@ export const maker = {
     "The songs are produced with AI music tools. The music videos are made with AI, with me as the on-screen subject.",
 } as const;
 
-/* Where the music is: his page on each service, in one fixed order.
+/* Where the music is: his page on each service, in one fixed order. The addresses are the brief's.
    The Music header and the foot of this page show all six. The other page shows none of them. */
 
 export type Service = "Spotify" | "Apple Music" | "YouTube Music" | "JioSaavn" | "Amazon Music" | "YouTube";
@@ -109,7 +109,7 @@ export const profiles: readonly ServiceLink[] = [
   { service: "Spotify", url: "https://open.spotify.com/artist/12F3zpzFJ7BmmNTMiIDfwQ" },
   { service: "Apple Music", url: "https://music.apple.com/us/artist/srikanth-bellary/6836423172" },
   { service: "YouTube Music", url: "https://music.youtube.com/channel/UCPWI8vGhjRlKpqds2LVxnXA" },
-  { service: "JioSaavn", url: "https://www.jiosaavn.com/artist/srikanth-bellary-songs/3hv1kzEbVQ4_" },
+  { service: "JioSaavn", url: "https://www.jiosaavn.com/artist/srikanth-bellary/3hv1kzEbVQ4_" },
   { service: "Amazon Music", url: "https://music.amazon.com/artists/B0HS8HMQFQ" },
   { service: "YouTube", url: "https://www.youtube.com/channel/UCA-dxp8moVqxdzijICpjV6g" },
 ];
@@ -195,7 +195,7 @@ export const albums: Album[] = [
     out: "Out now",
     stores,
     // Spotify, YouTube Music and Amazon Music open the album. Apple Music and JioSaavn open his page there,
-    // as Srikanth asked.
+    // as the brief says: neither has an album link yet.
     links: [
       { service: "Spotify", to: "album", url: "https://open.spotify.com/album/3hlxXcpGLR9zmBDj1QBeZc" },
       { service: "Apple Music", to: "profile", url: profile("Apple Music") },
