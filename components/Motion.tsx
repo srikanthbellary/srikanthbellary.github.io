@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 /**
  * Blocks marked `data-reveal` rise into place the first time they come on screen.
@@ -39,17 +39,4 @@ export function RevealOnScroll() {
   }, []);
 
   return null;
-}
-
-/** Days to a release date, counted in the visitor's own time zone. Empty until the page is live in the browser. */
-export function Countdown({ iso }: { iso: string }) {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    const [year, month, day] = iso.split("-").map(Number);
-    const days = Math.ceil((new Date(year, month - 1, day).getTime() - Date.now()) / 86_400_000);
-    setText(days > 1 ? `In ${days} days` : days === 1 ? "Tomorrow" : "Out now");
-  }, [iso]);
-
-  return <b>{text}</b>;
 }

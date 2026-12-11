@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://srikanthbellary.com/personal/",
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2026-12-11"),
       changeFrequency: "weekly",
       priority: 0.9,
     },

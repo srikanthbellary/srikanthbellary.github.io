@@ -5,18 +5,20 @@ import {
   featuredVideo,
   films,
   maker,
+  nextRelease,
   nextVideo,
   pending,
+  profiles,
   shorts,
   teaser,
   telugu,
   youtube,
   type Album,
+  type Service,
 } from "@/lib/music";
 import { StormBackdrop } from "./Backdrops";
 import { ArrowDown, ArrowUpRight, Play } from "./icons";
 import { AlbumTracks, ShortsStrip } from "./Loops";
-import { Countdown } from "./Motion";
 import { Picture } from "./Picture";
 import { LiteYouTube, TheaterButton } from "./Video";
 
@@ -35,7 +37,16 @@ function Labels({ items }: { items: readonly string[] }) {
   );
 }
 
-function SectionHead({ n, id, title, children }: { n: string; id: string; title: React.ReactNode; children: React.ReactNode }) {
+type SectionHeadProps = {
+  n: string;
+  id: string;
+  title: React.ReactNode;
+  children: React.ReactNode;
+  /** A row under the title and the note, the full width of the section. */
+  below?: React.ReactNode;
+};
+
+function SectionHead({ n, id, title, children, below }: SectionHeadProps) {
   return (
     <header className="sec-head">
       <p className="sec-n">
@@ -44,9 +55,13 @@ function SectionHead({ n, id, title, children }: { n: string; id: string; title:
       </p>
       <h2>{title}</h2>
       <div className="sec-aside">{children}</div>
+      {below}
     </header>
   );
 }
+
+// The three services shown beside the introduction. All six are in the Music header and at the foot of the page.
+const heroServices: readonly Service[] = ["Spotify", "Apple Music", "YouTube"];
 
 /* —— Hero: Films & Music, then what is showing now —— */
 
@@ -56,9 +71,11 @@ export function PersonalHero() {
       <p className="id-meta">
         <span>{person.name}</span>
         <span>{person.location}</span>
-        <span>
-          Next release <b>{telugu.date}</b>
-        </span>
+        {nextRelease ? (
+          <span>
+            Next release <b>{nextRelease.date}</b>
+          </span>
+        ) : null}
       </p>
 
       <div className="id id-plain">
@@ -76,27 +93,15 @@ export function PersonalHero() {
       <div className="id-about">
         <p>{maker.intro}</p>
         <ul className="platforms">
-          <li>
-            <a className="btn btn-ghost" href={maker.spotify} rel="noreferrer">
-              Spotify <ArrowUpRight size={14} />
-            </a>
-          </li>
-          <li>
-            <a className="btn btn-ghost" href={maker.appleMusic} rel="noreferrer">
-              Apple Music <ArrowUpRight size={14} />
-            </a>
-          </li>
-          <li>
-            {pending.youtubeChannelUrl ? (
-              <a className="btn btn-ghost" href={pending.youtubeChannelUrl} rel="noreferrer">
-                YouTube <ArrowUpRight size={14} />
-              </a>
-            ) : (
-              <span className="btn btn-pending">
-                YouTube <i>link to come</i>
-              </span>
-            )}
-          </li>
+          {profiles
+            .filter((item) => heroServices.includes(item.service))
+            .map((item) => (
+              <li key={item.service}>
+                <a className="btn btn-ghost" href={item.url} rel="noreferrer">
+                  {item.service} <ArrowUpRight size={14} />
+                </a>
+              </li>
+            ))}
         </ul>
       </div>
 
@@ -111,7 +116,7 @@ export function PersonalHero() {
             Now showing <b>Album {telugu.chapter}</b>
           </p>
           <p>
-            {telugu.date} <Countdown iso={telugu.iso} />
+            {telugu.date} <b>{telugu.out}</b>
           </p>
         </div>
 
@@ -173,7 +178,7 @@ export function PersonalHero() {
 /* —— The albums —— */
 
 function AlbumCard({ album }: { album: Album }) {
-  const stores = maker.releaseDayStores;
+  const stores = album.stores;
   const preSave = pending.preSave[album.id];
 
   return (
@@ -197,16 +202,38 @@ function AlbumCard({ album }: { album: Album }) {
           <i>{maker.musicCredit}</i>
         </p>
 
-        <div className="listen">
-          <p>
-            <b>{album.out}</b> on {stores.slice(0, -1).join(", ")} and {stores[stores.length - 1]}.
-          </p>
-          {preSave ? (
-            <a className="text-link" href={preSave} rel="noreferrer">
-              Pre-save <ArrowUpRight size={14} />
-            </a>
-          ) : null}
-        </div>
+        {album.status === "out" ? (
+          <div className="listen listen-out">
+            <p>
+              <b>{album.out}</b> Listen on
+            </p>
+            <ul className="stores">
+              {album.links.map((link) => (
+                <li key={link.service}>
+                  <a
+                    className="btn btn-ghost btn-small"
+                    href={link.url}
+                    rel="noreferrer"
+                    aria-label={`${link.to === "album" ? album.title : maker.name} on ${link.service}`}
+                  >
+                    {link.service} <ArrowUpRight size={13} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <div className="listen">
+            <p>
+              <b>{album.out}</b> on {stores.slice(0, -1).join(", ")} and {stores[stores.length - 1]}.
+            </p>
+            {preSave ? (
+              <a className="text-link" href={preSave} rel="noreferrer">
+                Pre-save <ArrowUpRight size={14} />
+              </a>
+            ) : null}
+          </div>
+        )}
       </AlbumTracks>
     </article>
   );
@@ -222,6 +249,25 @@ export function Music() {
           <>
             The <em>albums</em>
           </>
+        }
+        below={
+          <nav className="profiles" aria-label="Music profiles">
+            <p className="label">Listen on</p>
+            <ul>
+              {profiles.map((item) => (
+                <li key={item.service}>
+                  <a
+                    className="btn btn-ghost"
+                    href={item.url}
+                    rel="noreferrer"
+                    aria-label={`${maker.name} on ${item.service}`}
+                  >
+                    {item.service} <ArrowUpRight size={14} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         }
       >
         <p className="lead">{maker.story}</p>

@@ -33,10 +33,12 @@ Display face: Sofia Sans Extra Condensed. Body: Instrument Sans. Labels: JetBrai
 ## Content
 
 - `lib/content.ts`: the professional record. The chat fact sheet in `chat-api/prompt/context.md` mirrors it.
-- `lib/music.ts`: films and music, from the brief of Nov 24, 2026 and his correction of Nov 25. The rules are listed at the top of the file.
+- `lib/music.ts`: films and music, from the brief of Nov 24, 2026, his correction of Nov 25 and the release-day update of Dec 11. The rules are listed at the top of the file.
 - `lib/seo.ts`: titles, descriptions and share images, one set per page.
 
-Open points are single values in `pending` at the top of `lib/music.ts`: the YouTube channel URL, the Hindi music video, the pre-save links, and whether the Shorts strip plays the Shorts or the silent loops.
+Open points are single values in `pending` at the top of `lib/music.ts`: the Hindi music video, a pre-save link for the album still to come, and whether the Shorts strip plays the Shorts or the silent loops.
+
+Releases: each album in `lib/music.ts` has a `status`. While it is `"coming"`, the page shows its date and names the stores, with no links. On release day set `status: "out"` and `out: "Out now"`, and fill `links` with one entry per store. The store buttons appear on the album, and the line at the top of the page moves on to the next album still to come. His page on each service is in `profiles`: the Music header and the foot of the Personal page show all six, and the Professional page shows none.
 
 ## Media
 
