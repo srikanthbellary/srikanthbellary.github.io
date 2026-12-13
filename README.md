@@ -13,7 +13,8 @@ Rules that hold across the site:
 - Only a click on a Home button leads to a page. Home shows no previews, photos, lists or hints.
 - Neither page links to the other or mentions the other's content, in the page or in its metadata. The only way across is the Home link, then the other button. One exception in wording: the Personal introduction says in one sentence what his work is. That introduction and the tagline above it are Srikanth's own text, approved word for word, and are not to be reworded.
 - The portrait is used on the Professional page only.
-- On the Personal page he is a technologist who makes films and music with AI in his personal time. His credit on the music is "Music Producer, Programmer and Lyricist" and on the short films "Created by Srikanth Bellary". He is never called an artist, singer, musician, filmmaker or director, on the page or in its metadata. The full rules are at the top of `lib/music.ts`.
+- On the Personal page he is a technologist who makes films and music with AI in his personal time. His credit on the music is "Music Producer, Programmer and Lyricist" and on the three short films of 2024 "Created by Srikanth Bellary". Revenge of The Sentient carries the credit he wrote for it: "Written, directed and edited by Srikanth Bellary. Produced with AI tools." Outside that one credit he is never called an artist, singer, musician, filmmaker or director, on the page or in its metadata. The full rules are at the top of `lib/music.ts`.
+- The Personal page names no AI tool, model or vendor, in its words or in its pictures.
 
 ## Screening Room
 
@@ -33,10 +34,12 @@ Display face: Sofia Sans Extra Condensed. Body: Instrument Sans. Labels: JetBrai
 ## Content
 
 - `lib/content.ts`: the professional record. The chat fact sheet in `chat-api/prompt/context.md` mirrors it.
-- `lib/music.ts`: films and music, from the brief of Nov 24, 2026, his correction of Nov 25 and the music brief of Dec 11. The rules are listed at the top of the file.
+- `lib/music.ts`: films and music, from the brief of Nov 24, 2026, his correction of Nov 25, the music brief of Dec 11 and the brief of Dec 12 (version 2, music and film), which replaces the one of Dec 11. The rules are listed at the top of the file.
 - `lib/seo.ts`: titles, descriptions and share images, one set per page.
 
-Open points are single values in `pending` at the top of `lib/music.ts`: the Hindi music video, a pre-save link for the album still to come, and whether the Shorts strip plays the Shorts or the silent loops.
+Open points are single values in `pending` at the top of `lib/music.ts`: the Hindi music video, a pre-save link for the album still to come, whether Revenge of The Sentient plays on the page, and whether the Shorts strip plays the Shorts or the silent loops.
+
+Films: `leadFilm` in `lib/music.ts` is the film at the top of the Film section, shown large with its card. `films` holds the three of 2024, shown under it as a row of tiles that play in the theater. For now the lead film opens on YouTube instead of playing on the page: its video is age-restricted there, and YouTube plays such a video only on its own site. When the restriction is lifted, set `pending.filmPlaysHere` to `true` and the poster becomes the player.
 
 Releases: each album in `lib/music.ts` has a `status`. While it is `"coming"`, the page shows its date and names the stores, with no links. On release day set `status: "out"` and `out: "Out now"`, and fill `links` with one entry per store. The store buttons appear on the album, and the line at the top of the page moves on to the next album still to come. The album cards run in release order, so what is out comes first. His page on each service is in `profiles`: the Music header and the foot of the Personal page show all six, and the Professional page shows none.
 
