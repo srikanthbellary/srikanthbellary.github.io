@@ -163,13 +163,9 @@ export function PersonalHero() {
         <a className="rail-item rail-film" href="#film">
           <span className="rail-n">Film</span>
           <b>Short films</b>
-          <i>
-            {films[0].year} · {maker.mark}
-          </i>
-          <span className="rail-posters">
-            {films.map((film) => (
-              <Picture art={film.poster} sizes="60px" alt="" key={film.id} />
-            ))}
+          <i>{leadFilm.title}</i>
+          <span className="rail-poster">
+            <Picture art={leadFilm.poster} sizes="72px" alt="" />
           </span>
         </a>
       </nav>
