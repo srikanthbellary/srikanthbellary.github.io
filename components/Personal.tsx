@@ -23,6 +23,7 @@ import { ArrowDown, ArrowUpRight, Play } from "./icons";
 import { AlbumTracks, ShortsStrip } from "./Loops";
 import { Picture } from "./Picture";
 import { LiteYouTube, TheaterButton } from "./Video";
+import { XPost } from "./XPost";
 
 // The Personal page: Films & Music, made with AI, and nothing else.
 // It links home and never to the other page, and it does not mention that page's content.
@@ -473,6 +474,22 @@ export function Films() {
             </a>
           </div>
         </div>
+
+        <div className="film-stats">
+          <div className="film-stats-head">
+            <h4>Highlights</h4>
+            <p>{leadFilm.highlights.caption}</p>
+          </div>
+          <ul>
+            {leadFilm.highlights.items.map((item) => (
+              <li key={item.label}>
+                <b>{item.value}</b> <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <XPost url={leadFilm.x} link="Watch on X" label={`Watch ${leadFilm.title} on X`} />
       </article>
 
       <div className="film-earlier" data-reveal>

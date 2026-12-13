@@ -1571,13 +1571,25 @@ picture > source {
   text-wrap: balance;
 }
 
-/* Film: the latest film leads, large, with its card beside it. The earlier films follow as a row of tiles. */
+/* Film: the latest film leads, large. Its card and its numbers go under the poster, and its post on X stands
+   beside them. The earlier films follow as a row of tiles. */
 
 .film-lead {
   display: grid;
-  grid-template-columns: minmax(0, 8.6fr) minmax(0, 3.4fr);
-  gap: clamp(24px, 3vw, 44px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 27.4%, 550px);
+  /* The post is usually the taller side. The last row takes up the difference, so the poster, the card and
+     the numbers keep together at the top of their column. */
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "poster post"
+    "card post"
+    "stats post";
+  column-gap: clamp(24px, 3vw, 44px);
+}
+
+.film-poster,
+.film-lead > .yt {
+  grid-area: poster;
 }
 
 .film-poster,
@@ -1651,9 +1663,14 @@ picture > source {
   scale: 1.06;
 }
 
+/* The card: the heading on the left, the text and the button on the right. */
 .film-card {
+  grid-area: card;
   display: grid;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px clamp(24px, 3vw, 44px);
+  align-items: start;
+  margin-top: 22px;
 }
 
 .film-card h3 {
@@ -1682,6 +1699,92 @@ picture > source {
 
 .film-card-body .btn {
   margin-top: 10px;
+}
+
+/* A film's numbers: one quiet row, each figure over its name, no larger than the text around it.
+   Wide, the row lines up with the card above it: its name on the left, the numbers on the right. */
+.film-stats {
+  grid-area: stats;
+  align-self: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.film-stats-head {
+  display: grid;
+  gap: 3px;
+}
+
+.film-stats h4,
+.film-stats-head p,
+.film-stats span {
+  font: 500 10.5px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.film-stats-head p,
+.film-stats span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Each number takes the width it needs, and the room left over is shared out between them, so the longest
+   figure never runs up against the rule beside it. On a wide screen the row stops short of spreading thin. */
+.film-stats ul {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  max-width: 560px;
+}
+
+.film-stats li {
+  display: grid;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.film-stats li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.film-stats b {
+  font: 600 21px/1.15 var(--body);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A post on X, in X's own embed. X sets its width to the room it finds, up to 550px, and its height to
+   what the post needs. Where the room is wider than the post, the post stands in the middle of it.
+   The embed arrives with a margin above and below, which the layout here does not want. */
+.x-post blockquote {
+  margin: 0;
+}
+
+.x-post .twitter-tweet-rendered {
+  margin: 0 auto !important;
+}
+
+/* The page declares a dark colour scheme and X's frame declares none, and a browser paints the backdrop of
+   such a frame white. Marked light, as it is, the frame stays clear, and the page shows around the post's
+   rounded corners. Left to itself a frame also will not shrink below 300px, which is more than the
+   narrowest phone has to give when it is turned upright after the post has loaded. */
+.x-post iframe {
+  color-scheme: light;
+  min-width: 0;
+}
+
+.film-lead > .x-post {
+  grid-area: post;
+  align-self: start;
+  min-width: 0;
 }
 
 .film-earlier {
@@ -3200,20 +3303,25 @@ html:has(.home) body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* The poster takes the full width; its card goes under it, in two columns. */
-  .film-lead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-
+  /* The film's card in one column under its poster, and the name of its numbers on a line above them. */
   .film-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(24px, 3vw, 44px);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .film-card h3 {
     font-size: clamp(2.8rem, 6vw, 4.2rem);
+  }
+
+  .film-stats {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .film-stats-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
   }
 
   .case {
@@ -3663,10 +3771,20 @@ html:has(.home) body {
     grid-template-columns: 1fr;
   }
 
-  /* The card in one column, under the poster. */
-  .film-card {
+  /* One column: the poster, the card, the numbers, then the post. */
+  .film-lead {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "poster"
+      "card"
+      "stats"
+      "post";
+  }
+
+  .film-card {
     gap: 16px;
+    margin-top: 20px;
   }
 
   .film-card h3 {
@@ -3676,6 +3794,29 @@ html:has(.home) body {
 
   .film-card-logline {
     font-size: 17.5px;
+  }
+
+  .film-stats {
+    margin-top: 22px;
+    padding-top: 14px;
+  }
+
+  .film-stats li {
+    padding-left: 12px;
+  }
+
+  .film-stats b {
+    font-size: 19px;
+  }
+
+  .film-lead > .x-post {
+    margin-top: 20px;
+  }
+
+  /* While the post loads, its room is held open, a little short of what the post will need, so that what
+     follows it does not jump far when the post arrives. */
+  .film-lead > .x-post[data-state="loading"] {
+    min-height: calc(min(550px, 100vw - 40px) * 0.5625 + 500px);
   }
 
   .film-poster .film-mark {
@@ -4045,6 +4186,20 @@ html:has(.home) body {
   .singles li {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
+  }
+
+  /* A film's numbers and their names are set a little smaller, so the longest of each keeps to its column. */
+  .film-stats li {
+    padding-left: 9px;
+  }
+
+  .film-stats b {
+    font-size: 17.5px;
+  }
+
+  .film-stats span {
+    font-size: 9px;
+    letter-spacing: 0.04em;
   }
 
   /* An earlier film's picture gives up a little width, so the link beside it stays on one line. */

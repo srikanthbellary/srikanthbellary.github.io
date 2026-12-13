@@ -14,7 +14,7 @@ Rules that hold across the site:
 - Neither page links to the other or mentions the other's content, in the page or in its metadata. The only way across is the Home link, then the other button. One exception in wording: the Personal introduction says in one sentence what his work is. That introduction and the tagline above it are Srikanth's own text, approved word for word, and are not to be reworded.
 - The portrait is used on the Professional page only.
 - On the Personal page he is a technologist who makes films and music with AI in his personal time. His credit on the music is "Music Producer, Programmer and Lyricist" and on the three short films of 2024 "Created by Srikanth Bellary". Revenge of The Sentient carries the credit he wrote for it: "Written, directed and edited by Srikanth Bellary. Produced with AI tools." Outside that one credit he is never called an artist, singer, musician, filmmaker or director, on the page or in its metadata. The full rules are at the top of `lib/music.ts`.
-- The Personal page names no AI tool, model or vendor, in its words or in its pictures.
+- The Personal page names no AI tool, model or vendor, in its words or in its pictures. One exception, approved by Srikanth on Dec 13, 2026: the film card of Revenge of The Sentient embeds the film's post from X, and the text of that post names tools. It shows inside X's frame only. Nothing in the page's own copy, or in this repo, repeats it.
 
 ## Screening Room
 
@@ -34,12 +34,14 @@ Display face: Sofia Sans Extra Condensed. Body: Instrument Sans. Labels: JetBrai
 ## Content
 
 - `lib/content.ts`: the professional record. The chat fact sheet in `chat-api/prompt/context.md` mirrors it.
-- `lib/music.ts`: films and music, from the brief of Nov 24, 2026, his correction of Nov 25, the music brief of Dec 11 and the brief of Dec 12 (version 2, music and film), which replaces the one of Dec 11. The rules are listed at the top of the file.
+- `lib/music.ts`: films and music, from the brief of Nov 24, 2026, his correction of Nov 25, the music brief of Dec 11, the brief of Dec 12 (version 2, music and film), which replaces the one of Dec 11, and his notes of Dec 13 on the card of Revenge of The Sentient. The rules are listed at the top of the file.
 - `lib/seo.ts`: titles, descriptions and share images, one set per page.
 
 Open points are single values in `pending` at the top of `lib/music.ts`: the Hindi music video, a pre-save link for the album still to come, whether Revenge of The Sentient plays on the page, and whether the Shorts strip plays the Shorts or the silent loops.
 
 Films: `leadFilm` in `lib/music.ts` is the film at the top of the Film section, shown large with its card. `films` holds the three of 2024, shown under it as a row of tiles that play in the theater. For now the lead film opens on YouTube instead of playing on the page: its video is age-restricted there, and YouTube plays such a video only on its own site. When the restriction is lifted, set `pending.filmPlaysHere` to `true` and the poster becomes the player.
+
+The lead film's card has two more things, both asked for by Srikanth on Dec 13, 2026. The first is the film's post on X (`leadFilm.x`), in X's standard embed: a `blockquote` with the class `twitter-tweet` in the dark theme, which X's `widgets.js` turns into the post (`components/XPost.tsx`). It stands beside the poster on a wide screen, and under the card and its numbers on a narrow one, at 550px wide at most. The script is added, async, only when the post comes near the screen, so a visit that never reaches the Film section asks X for nothing; from then on the post and its video load from X without a press, unlike the YouTube videos. Until it has loaded, and wherever X is blocked, a "Watch on X" link stands in its place. The page keeps only the address of the post, never its words. The second is a Highlights row with four numbers of that post (views, likes, bookmarks, reposts) exactly as he gave them (`leadFilm.highlights`). They are a reading taken on Dec 12, 2026 and do not follow the post: to change them, edit the values there. The embed shows X's own live counts, which will differ. This row is the one exception to the rule that the page shows no counts. No other film, song or album shows one.
 
 Releases: each album in `lib/music.ts` has a `status`. While it is `"coming"`, the page shows its date and names the stores, with no links. On release day set `status: "out"` and `out: "Out now"`, and fill `links` with one entry per store. The store buttons appear on the album, and the line at the top of the page moves on to the next album still to come. The album cards run in release order, so what is out comes first. His page on each service is in `profiles`: the Music header and the foot of the Personal page show all six, and the Professional page shows none.
 
