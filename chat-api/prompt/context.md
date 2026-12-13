@@ -33,7 +33,7 @@ Compact stack used on the work above (not a complete inventory):
 
 Staffed and engaged work, newest first. Staffing firms appear only as "via".
 
-## Verizon via Cognizant — Mar 2025–present
+## Verizon — Mar 2025–present
 
 Sr. Gen AI Agentic Architect. SRE multi-agent incident intelligence. I put agents on telemetry, tickets, runbooks, and the service call graph, then keep a person on the last step. RAG from tickets. MCP-guided remediation with evidence. OpenSearch, Lambda, EventBridge.
 

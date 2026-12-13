@@ -62,7 +62,7 @@ export function ProfessionalHero() {
         <span>
           Now{" "}
           <b>
-            {verizon.role}, {verizon.client} via {verizon.via}
+            {verizon.role}, {verizon.client}
           </b>
         </span>
       </p>
@@ -102,10 +102,7 @@ export function ProfessionalHero() {
             Now showing <b>Case file 01</b>
           </p>
           <p>
-            {verizon.dates}{" "}
-            <b>
-              {verizon.client} via {verizon.via}
-            </b>
+            {verizon.dates} <b>{verizon.client}</b>
           </p>
         </div>
 

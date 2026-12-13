@@ -146,7 +146,6 @@ export const career: CareerChapter[] = [
     tick: "VZ",
     year: "2025",
     dates: "Mar 2025–present",
-    via: "Cognizant",
     role: "Sr. Gen AI Agentic Architect",
     program: "SRE multi-agent incident intelligence.",
     bullets: [
