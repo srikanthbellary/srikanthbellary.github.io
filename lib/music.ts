@@ -378,7 +378,7 @@ export const films = [
   },
   {
     id: "44SAZqUQStQ",
-    poster: art("films/arcane-legacy", [640, 1280], 1280, 717),
+    poster: art("films/arcane-legacy", [640, 1120], 1120, 630),
     title: "Arcane Legacy",
     year: "2024",
     length: "1:30",

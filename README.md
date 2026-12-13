@@ -50,9 +50,12 @@ Singles: `singles` in `lib/music.ts` holds the six that come out ahead of Her Mo
 
 ```bash
 node scripts/prepare-media.mjs <path-to-assets-web>
+node scripts/prepare-media.mjs <path-to-assets-web> films/
 ```
 
-It writes images at the widths the pages ask for (WebP with a JPEG fallback) and copies the silent loops. It is not part of the site build. Music videos and films are never hosted here: they play from YouTube, and nothing is requested from YouTube until play is pressed.
+It writes images at the widths the pages ask for (WebP with a JPEG fallback) and copies the silent loops. With a second argument it rebuilds only the images whose name starts with it. It is not part of the site build. Music videos and films are never hosted here: they play from YouTube, and nothing is requested from YouTube until play is pressed.
+
+Two film posters are delivered with the names of tools on them, and the script takes those off before it resizes them: the strip of marks at the foot of the Arcane Legacy poster is cut away, and the line of small print under the title of the Revenge of The Sentient poster is painted over with the black it stands on. The delivered files are not changed. The second poster arrived on Dec 12, 2026 as thumbnail A; it belongs in the delivery's `film/` folder under the name the script gives.
 
 The share images (`public/og.jpg`, `og-professional.jpg`, `og-personal.jpg`, 1200 × 630) are stills of each page's first screen. They leave out what does not belong in a still: the day countdown, the pending YouTube label and the floating Ask button.
 
