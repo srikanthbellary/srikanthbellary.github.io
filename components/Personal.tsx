@@ -4,6 +4,7 @@ import {
   albumsByRelease,
   featuredVideo,
   films,
+  leadFilm,
   maker,
   nextRelease,
   nextVideo,
@@ -412,9 +413,14 @@ export function Coming() {
   );
 }
 
-/* —— Short films —— */
+/* Short films: the latest one large, with its card. Under it, the three of 2024 as a row of tiles. */
 
 export function Films() {
+  const watch = youtube.watch(leadFilm.id);
+  const poster = (
+    <Picture art={leadFilm.poster} sizes="(max-width: 1180px) 92vw, 66vw" alt={`${leadFilm.title}: film poster`} />
+  );
+
   return (
     <section className="sec films" id="film" data-spy data-area="music">
       <SectionHead
@@ -426,27 +432,82 @@ export function Films() {
           </>
         }
       >
-        <p className="lead">Three short films from {films[0].year}, made with AI.</p>
-        <p>
-          Press play to watch here, or open them on YouTube. Nothing loads from YouTube until you press play.
-        </p>
+        <p className="lead">The latest film first, then three from {films[0].year}.</p>
+        {pending.filmPlaysHere ? (
+          <p>Press play to watch here, or open a film on YouTube. Nothing loads from YouTube until you press play.</p>
+        ) : (
+          <p>
+            {leadFilm.title} opens on YouTube. The three from {films[0].year} play here, and nothing loads from
+            YouTube until you press play.
+          </p>
+        )}
       </SectionHead>
 
-      <div className="films-row" data-reveal>
-        {films.map((film) => (
-          <article className="film" key={film.id}>
-            <LiteYouTube id={film.id} title={film.title} play={<Play size={24} />}>
-              <Picture art={film.poster} sizes="(max-width: 900px) 92vw, 30vw" alt={`${film.title}: video still`} />
-            </LiteYouTube>
-            <Labels items={[film.year, film.length, maker.mark]} />
-            <h4>{film.title}</h4>
-            <p className="film-credit">{maker.filmCredit}</p>
-            <p className="film-logline">{film.logline}</p>
-            <a className="text-link" href={youtube.watch(film.id)} rel="noreferrer">
+      <article className="film-lead" data-reveal>
+        {pending.filmPlaysHere ? (
+          <LiteYouTube id={leadFilm.id} title={leadFilm.title} play={<Play size={34} />}>
+            {poster}
+          </LiteYouTube>
+        ) : (
+          <a className="film-poster" href={watch} rel="noreferrer" aria-label={`Watch ${leadFilm.title} on YouTube`}>
+            {poster}
+            <span className="film-mark" aria-hidden="true">
+              <ArrowUpRight size={20} />
+            </span>
+          </a>
+        )}
+
+        <div className="film-card">
+          <div className="film-card-head">
+            <p className="label label-row">
+              {leadFilm.kind.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+              <span>
+                Released <time dateTime={leadFilm.iso}>{leadFilm.released}</time>
+              </span>
+            </p>
+            <h3>{leadFilm.title}</h3>
+          </div>
+          <div className="film-card-body">
+            <p className="film-card-logline">{leadFilm.logline}</p>
+            <p className="film-card-credit">{leadFilm.credit}</p>
+            <a className="btn btn-solid" href={watch} rel="noreferrer" aria-label={`Watch ${leadFilm.title} on YouTube`}>
               Watch on YouTube <ArrowUpRight size={14} />
             </a>
-          </article>
-        ))}
+          </div>
+        </div>
+      </article>
+
+      <div className="film-earlier" data-reveal>
+        <div className="film-earlier-head">
+          <h3>Earlier films</h3>
+          <Labels items={[films[0].year, maker.filmCredit, maker.mark]} />
+        </div>
+        <ul className="film-tiles">
+          {films.map((film) => (
+            <li className="film-tile" key={film.id}>
+              <TheaterButton className="film-thumb" id={film.id} title={film.title} label={`Play ${film.title}`}>
+                <Picture art={film.poster} sizes="(max-width: 600px) 42vw, 30vw" alt={`${film.title}: video still`} />
+                <span className="film-mark" aria-hidden="true">
+                  <Play size={16} />
+                </span>
+              </TheaterButton>
+              <div className="film-tile-text">
+                <Labels items={[film.year, film.length]} />
+                <h4>{film.title}</h4>
+                <a
+                  className="text-link"
+                  href={youtube.watch(film.id)}
+                  rel="noreferrer"
+                  aria-label={`Watch ${film.title} on YouTube`}
+                >
+                  Watch on YouTube <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

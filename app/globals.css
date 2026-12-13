@@ -1345,14 +1345,6 @@ picture > source {
   display: none;
 }
 
-.film .yt-play {
-  left: 14px;
-  top: auto;
-  bottom: 14px;
-  translate: 0 0;
-  width: 46px;
-}
-
 .feature-cap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1580,34 +1572,165 @@ picture > source {
   text-wrap: balance;
 }
 
-/* Film */
+/* Film: the latest film leads, large, with its card beside it. The earlier films follow as a row of tiles. */
 
-.films-row {
+.film-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 8.6fr) minmax(0, 3.4fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: end;
+}
+
+.film-poster,
+.film-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  outline: 1px solid var(--line);
+}
+
+.film-poster img,
+.film-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease);
+}
+
+.film-poster:hover img,
+.film-thumb:hover img {
+  scale: 1.03;
+}
+
+/* The hairline above is drawn with an outline, which would take the place of the focus ring. */
+.film-poster:focus-visible,
+.film-thumb:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+/* The round mark in the corner of a poster: an arrow where it opens YouTube, a triangle where it plays here.
+   It sits bottom left, clear of the titles drawn on the posters. */
+.film-mark {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(232 229 220 / 0.7);
+  background: rgb(7 9 13 / 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    scale 0.4s var(--ease);
+}
+
+.film-poster .film-mark {
+  left: 18px;
+  bottom: 18px;
+  width: 56px;
+}
+
+.film-thumb .film-mark svg {
+  translate: 6% 0;
+}
+
+.film-poster:hover .film-mark,
+.film-thumb:hover .film-mark {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bg);
+  scale: 1.06;
+}
+
+.film-card {
+  display: grid;
+  gap: 18px;
+}
+
+.film-card h3 {
+  margin-top: 14px;
+  font: 800 clamp(2.8rem, 4.1vw, 3.9rem)/0.86 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.film-card-body {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.film-card-logline {
+  font-size: 19px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+.film-card-credit {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.film-card-body .btn {
+  margin-top: 10px;
+}
+
+.film-earlier {
+  margin-top: clamp(48px, 5.4vw, 80px);
+  padding-top: clamp(22px, 2.4vw, 34px);
+  border-top: 1px solid var(--line-2);
+}
+
+.film-earlier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: clamp(20px, 2.2vw, 30px);
+}
+
+.film-earlier-head h3 {
+  font: 700 clamp(2rem, 3vw, 2.7rem)/0.92 var(--display);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.film-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 28px);
 }
 
-.film .label {
-  margin-top: 16px;
+.film-thumb {
+  cursor: pointer;
 }
 
-.film h4 {
-  margin-top: 10px;
-  font: 800 clamp(2.2rem, 3.5vw, 3.2rem)/0.9 var(--display);
+.film-tile-text {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.film-tile h4 {
+  font: 800 clamp(1.7rem, 2.5vw, 2.3rem)/0.92 var(--display);
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.film-credit {
-  margin-top: 8px;
-  font-size: 14.5px;
-  color: var(--soft);
-}
-
-.film-logline {
-  margin: 10px 0 16px;
-  font-size: 15.5px;
-  color: var(--muted);
+.film-tile .text-link {
+  margin-top: 4px;
 }
 
 /* —— Work —— */
@@ -3078,6 +3201,22 @@ html:has(.home) body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* The poster takes the full width; its card goes under it, in two columns. */
+  .film-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .film-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 44px);
+    align-items: start;
+  }
+
+  .film-card h3 {
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+  }
+
   .case {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -3517,7 +3656,6 @@ html:has(.home) body {
     text-wrap: wrap;
   }
 
-  .films-row,
   .case,
   .minis,
   .notes,
@@ -3526,8 +3664,59 @@ html:has(.home) body {
     grid-template-columns: 1fr;
   }
 
-  .films-row {
-    gap: 36px;
+  /* The card in one column, under the poster. */
+  .film-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .film-card h3 {
+    margin-top: 12px;
+    font-size: clamp(2.9rem, 14vw, 4rem);
+  }
+
+  .film-card-logline {
+    font-size: 17.5px;
+  }
+
+  .film-poster .film-mark {
+    left: 10px;
+    bottom: 10px;
+    width: 34px;
+  }
+
+  .film-poster .film-mark svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .film-tiles {
+    gap: 14px;
+  }
+
+  .film-tile-text {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .film-tile h4 {
+    font-size: clamp(1.5rem, 3.6vw, 1.9rem);
+  }
+
+  .film-tile .text-link {
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .film-thumb .film-mark {
+    left: 8px;
+    bottom: 8px;
+    width: 30px;
+  }
+
+  .film-thumb .film-mark svg {
+    width: 12px;
+    height: 12px;
   }
 
   .case-meta dl {
@@ -3798,6 +3987,29 @@ html:has(.home) body {
   .bar-left .bar-name {
     display: none;
   }
+
+  /* Phones: each earlier film is a row of its own, its picture first, then its title and link. */
+  .film-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .film-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .film-tile-text {
+    margin-top: 0;
+  }
+
+  .film-tile h4 {
+    font-size: clamp(1.5rem, 7.4vw, 2rem);
+  }
 }
 
 @media (max-width: 359px) {
@@ -3834,6 +4046,12 @@ html:has(.home) body {
   .singles li {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
+  }
+
+  /* An earlier film's picture gives up a little width, so the link beside it stays on one line. */
+  .film-tile {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 12px;
   }
 }
 
