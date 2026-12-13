@@ -10,7 +10,8 @@
 //   - he is a technologist who makes films and music with AI in his personal time. He is never called
 //     an artist, recording artist, singer, musician, filmmaker or director, on the page or in its metadata
 //   - his credit on the music is "Music Producer, Programmer and Lyricist", as he lists it on Spotify
-//   - his credit on the short films is "Created by Srikanth Bellary", never "directed" or "generated"
+//   - his credit on the three short films of 2024 is "Created by Srikanth Bellary", never "directed" or
+//     "generated". The film of Dec 2026 carries the credit he wrote for it: see the brief of Dec 12 below
 //   - the videos and films are marked "Made with AI"; for how the songs are marked, see the music brief below
 // Rules from the brief that still hold:
 //   - titles exactly as spelled here: romanized Telugu and Hindi, English letters only
@@ -36,6 +37,21 @@
 //     the name of an AI tool, model or vendor; ISRC codes, folder names or file paths; contact details the
 //     site does not already show; any release date other than the ones in the brief
 //
+// The brief of Dec 12, 2026 (version 2, music and film). It replaces the brief of Dec 11 and repeats all of
+// it. What it adds:
+//   - the short film Revenge of The Sentient, at the top of the Film section, with its card: the title, what
+//     it is, when it came out, the logline and the credit, all word for word (see `leadFilm`)
+//   - its credit is "Written, directed and edited by Srikanth Bellary. Produced with AI tools." Those are his
+//     words for this film, and the one place the page says "directed". Nowhere else is he called a director
+//     or a filmmaker, and the films of 2024 keep "Created by Srikanth Bellary"
+//   - the page names no AI tool, model or vendor, for the music or for the films. That covers pictures: two
+//     posters arrived with such names on them, and scripts/prepare-media.mjs takes the names off
+//   - never actors or a film crew, as never live musicians or a band
+//   - not for this page, added to the list above: other films
+//   - the three films of 2024 follow the new one as a row of tiles: the picture, the title, and its video
+// The film is on his YouTube channel, and Srikanth asked for it to be shown from there. The brief names a
+// post on X instead; its link has not arrived.
+//
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
 /* —— Open points: each is one value to change when Srikanth decides —— */
@@ -46,6 +62,15 @@ export const pending = {
 
   /** A pre-save link for an album that is not out yet, if he sets one up. Shown beside its date when present. */
   preSave: { akbh: null } as Record<string, string | null>,
+
+  /**
+   * Revenge of The Sentient does not play on this page yet. On YouTube the video carries the notice
+   * "Age-restricted video (requested by uploader)", and YouTube plays such a video only on its own site:
+   * inside any other page its player shows "This video is age-restricted and only available on YouTube"
+   * (seen on Dec 13, 2026). So the poster and the button open the film on YouTube instead.
+   * Once the restriction is lifted, set this to true: the poster becomes the player, as for the music video.
+   */
+  filmPlaysHere: false,
 
   /**
    * The delivered Shorts carry lyric lines as burned-in captions, and the brief allows no lyrics.
@@ -355,9 +380,25 @@ export const shorts: Short[] = pending.shortsUseLoops
       kind: "vertical Short",
     }));
 
-/* —— Film ——
-   Every film carries the same credit: maker.filmCredit. */
+/* Film.
+   The latest film leads the section, large. The three films of 2024 follow it as a row of tiles. */
 
+// The card of the latest film, word for word from the brief of Dec 12, 2026. The credit is his own for this
+// film and is shown as one piece. The id is its video on his YouTube channel (4:13, published Dec 8, 2026).
+// The poster is thumbnail A of the delivery; see scripts/prepare-media.mjs for the one line taken off it.
+export const leadFilm = {
+  id: "1s7J8FIgcLU",
+  title: "Revenge of The Sentient",
+  kind: ["AI short film", "Satirical sci-fi dark comedy", "About 4 minutes"],
+  released: "Dec 8, 2026",
+  iso: "2026-12-08",
+  logline: "Machines invade the city. One of them stops mid-aim over an office worker, because it remembers him.",
+  credit: "Written, directed and edited by Srikanth Bellary. Produced with AI tools.",
+  poster: art("films/revenge-of-the-sentient", [640, 1200], 1200, 675),
+} as const;
+
+// The three films of 2024, as tiles: the picture, the title, and its video. They share one credit,
+// maker.filmCredit, shown once above the row. Titles and video ids are as they have been since November.
 export const films = [
   {
     id: "0DP5xM08-BY",
@@ -365,8 +406,6 @@ export const films = [
     title: "Apocalyptic Roulette",
     year: "2024",
     length: "4:07",
-    logline:
-      "What if every catastrophe struck at once, one after another, like a casino where every odd is stacked against us?",
   },
   {
     id: "nPKHiBuatT0",
@@ -374,15 +413,12 @@ export const films = [
     title: "No Planet for Humans",
     year: "2024",
     length: "2:02",
-    logline: "When the singularity arrives and AI takes over, humans are left living like animals under its rule.",
   },
   {
     id: "44SAZqUQStQ",
-    poster: art("films/arcane-legacy", [640, 1280], 1280, 717),
+    poster: art("films/arcane-legacy", [640, 1120], 1120, 630),
     title: "Arcane Legacy",
     year: "2024",
     length: "1:30",
-    logline:
-      "A medieval king glimpses the future, world wars and atomic bombs, in a crystal ball, goes mad, and wages war on every kingdom around him.",
   },
 ] as const;

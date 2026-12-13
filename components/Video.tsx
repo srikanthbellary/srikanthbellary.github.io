@@ -38,13 +38,21 @@ export function LiteYouTube({ id, title, className, children, play }: Clip & { c
 
 const OPEN = "theater:open";
 
+type TheaterButtonProps = Clip & {
+  className?: string;
+  /** What the button is called, where its contents do not say it: a picture, for one. */
+  label?: string;
+  children: ReactNode;
+};
+
 /** Opens a video in the theater from anywhere on the page. */
-export function TheaterButton({ id, title, className, children }: Clip & { className?: string; children: ReactNode }) {
+export function TheaterButton({ id, title, className, label, children }: TheaterButtonProps) {
   return (
     <button
       className={className}
       type="button"
       data-theater={id}
+      aria-label={label}
       onClick={() => window.dispatchEvent(new CustomEvent<Clip>(OPEN, { detail: { id, title } }))}
     >
       {children}

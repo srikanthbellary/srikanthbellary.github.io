@@ -43,7 +43,7 @@ export const pageCopy = {
   personal: {
     title: "Personal — Films & Music, made with AI",
     description:
-      "Films and music made with AI by Srikanth Bellary, a technologist who loves both. Inkaa Kadha Migilundhi is out now. Abhi Kahani Baaki Hai is coming Dec 18, 2026. Also three short films.",
+      "Films and music made with AI by Srikanth Bellary, a technologist who loves both. Inkaa Kadha Migilundhi is out now. Abhi Kahani Baaki Hai is coming Dec 18, 2026. Latest short film: Revenge of The Sentient.",
     path: "/personal/",
     image: image("og-personal.jpg", "Films & Music, made with AI. Srikanth Bellary."),
     keywords: [
@@ -51,6 +51,7 @@ export const pageCopy = {
       "films and music made with AI",
       "AI music",
       "AI short films",
+      "Revenge of The Sentient",
       "Inkaa Kadha Migilundhi",
       "Abhi Kahani Baaki Hai",
       "Telugu songs",
