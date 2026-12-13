@@ -49,8 +49,18 @@
 //   - never actors or a film crew, as never live musicians or a band
 //   - not for this page, added to the list above: other films
 //   - the three films of 2024 follow the new one as a row of tiles: the picture, the title, and its video
-// The film is on his YouTube channel, and Srikanth asked for it to be shown from there. The brief names a
-// post on X instead; its link has not arrived.
+// The film is on his YouTube channel, and Srikanth asked for it to be shown from there.
+//
+// From Srikanth on Dec 13, 2026, for the card of Revenge of The Sentient:
+//   - the film's post on X is shown on the card, in X's own embed. The text of that post names AI tools, and
+//     he approved that for this embed only. It appears inside X's frame and nowhere else: the page's own
+//     words, this file and the rest of the repo still name no tool, and the post is never quoted or copied
+//   - a small Highlights row with four numbers of that post, exactly as given: views, likes, bookmarks and
+//     reposts, and no others. This sets aside "no stream counts" for this one row of this one film. No other
+//     count, cost or number of that kind goes on the page
+//   - "Watch on YouTube" stays. There is no separate button to X: the embed leads there. Where the embed
+//     cannot load, a plain link to the post stands in its place
+//   - the credit stays as it is: he confirmed it
 //
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
@@ -64,10 +74,10 @@ export const pending = {
   preSave: { akbh: null } as Record<string, string | null>,
 
   /**
-   * Revenge of The Sentient does not play on this page yet. On YouTube the video carries the notice
-   * "Age-restricted video (requested by uploader)", and YouTube plays such a video only on its own site:
-   * inside any other page its player shows "This video is age-restricted and only available on YouTube"
-   * (seen on Dec 13, 2026). So the poster and the button open the film on YouTube instead.
+   * Revenge of The Sentient does not play from YouTube on this page yet. On YouTube the video carries the
+   * notice "Age-restricted video (requested by uploader)", and YouTube plays such a video only on its own
+   * site: inside any other page its player shows "This video is age-restricted and only available on
+   * YouTube" (seen on Dec 13, 2026). So the poster and the button open the film on YouTube instead.
    * Once the restriction is lifted, set this to true: the poster becomes the player, as for the music video.
    */
   filmPlaysHere: false,
@@ -395,6 +405,21 @@ export const leadFilm = {
   logline: "Machines invade the city. One of them stops mid-aim over an office worker, because it remembers him.",
   credit: "Written, directed and edited by Srikanth Bellary. Produced with AI tools.",
   poster: art("films/revenge-of-the-sentient", [640, 1200], 1200, 675),
+  // The film's post on X, of Dec 8, 2026. The card shows it in X's own embed (components/XPost.tsx), which
+  // needs this address and nothing more. The words of the post are not kept here, and are not to be.
+  x: "https://x.com/srikanthbellary/status/2130266941784739991",
+  // Four numbers of that post, as Srikanth read them on X on Dec 12, 2026 at 10:40 PM ET and asked for them
+  // to be shown: exact, these four only. They are a reading of that moment and do not follow the post.
+  // The caption says where and when: the post was then in its fifth day.
+  highlights: {
+    caption: "On X, first week",
+    items: [
+      { value: "106,676", label: "views" },
+      { value: "2,752", label: "likes" },
+      { value: "420", label: "bookmarks" },
+      { value: "121", label: "reposts" },
+    ],
+  },
 } as const;
 
 // The three films of 2024, as tiles: the picture, the title, and its video. They share one credit,
