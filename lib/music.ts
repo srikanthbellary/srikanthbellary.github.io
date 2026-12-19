@@ -62,16 +62,25 @@
 //     cannot load, a plain link to the post stands in its place
 //   - the credit stays as it is: he confirmed it
 //
+// The music brief of Dec 19, 2026, the day after Abhi Kahani Baaki Hai came out. What it changes:
+//   - the album is out, with four album links: Spotify, Apple Music, YouTube Music and Amazon Music
+//   - its links for JioSaavn and Gaana are not confirmed, so the album has no button for either, and no
+//     button to his page there in their place. His JioSaavn page stays among the profiles
+//   - its music video is on YouTube and plays in the side slot of the video section (see `pending.hindiVideoId`)
+//
 // Media lives in public/media/ and is built by scripts/prepare-media.mjs.
 
 /* —— Open points: each is one value to change when Srikanth decides —— */
 
 export const pending = {
-  /** The Hindi music video. Paste the YouTube id here once it is published; until then its slot reads "to come". */
-  hindiVideoId: null as string | null,
+  /**
+   * The Hindi music video, by its YouTube id: published, and given in the brief of Dec 19, 2026. It plays in
+   * the side slot of the video section. With null here, that slot reads "to come".
+   */
+  hindiVideoId: "ch9tjKM9oo8" as string | null,
 
   /** A pre-save link for an album that is not out yet, if he sets one up. Shown beside its date when present. */
-  preSave: { akbh: null } as Record<string, string | null>,
+  preSave: {} as Record<string, string | null>,
 
   /**
    * Revenge of The Sentient does not play from YouTube on this page yet. On YouTube the video carries the
@@ -190,7 +199,7 @@ export type Album = {
   out: string;
   /** The stores, by name, for the line under an album that is still to come. */
   stores: readonly Service[];
-  /** One link per store, once the album is out. */
+  /** One link per store that has one, once the album is out. */
   links: readonly StoreLink[];
   /** What the title means, and the line under it. The first screen shows these two. */
   meaning: string;
@@ -279,10 +288,25 @@ export const albums: Album[] = [
     countWord: "Eight songs",
     date: "Fri Dec 18, 2026",
     iso: "2026-12-18",
-    status: "coming",
-    out: "Coming Dec 18, 2026",
+    status: "out",
+    out: "Out now",
     stores,
-    links: [],
+    // All four open the album. There is no JioSaavn button here: the brief of Dec 19, 2026 says to leave that
+    // link out until it is confirmed.
+    links: [
+      { service: "Spotify", to: "album", url: "https://open.spotify.com/album/2PXbPlPlYhN2SXoxzMvacm" },
+      {
+        service: "Apple Music",
+        to: "album",
+        url: "https://music.apple.com/us/album/abhi-kahani-baaki-hai/6839754301",
+      },
+      {
+        service: "YouTube Music",
+        to: "album",
+        url: "https://music.youtube.com/playlist?list=OLAK5uy_mbul6rGvLCuRR6_D6c7o9cPJJrurh_Fac",
+      },
+      { service: "Amazon Music", to: "album", url: "https://music.amazon.com/albums/B0HSVFMTRY" },
+    ],
     meaning: "The story still remains",
     short: "The story continues, in Hindi, with her side finally heard.",
     arc: "Answered in Hindi",
@@ -345,6 +369,7 @@ export const featuredVideo = {
   poster: art("video/ikm-poster", [640, 960, 1600], 1600, 897),
 } as const;
 
+// The Hindi music video, in the side slot. Its id is pending.hindiVideoId; the album cover is its still.
 export const nextVideo = {
   title: hindi.title,
   kind: "Music video",

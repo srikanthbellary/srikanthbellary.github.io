@@ -438,7 +438,7 @@ picture > source {
   color: var(--muted);
 }
 
-.id-meta span:last-child {
+.id-meta span:nth-child(3) {
   margin-left: auto;
 }
 
@@ -1295,6 +1295,12 @@ picture > source {
   transition: scale 1.2s var(--ease);
 }
 
+/* A square album cover as the still: cut from the foot, so the title on it stays whole. */
+.yt img.yt-cover {
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+}
+
 .yt:hover img {
   scale: 1.03;
 }
@@ -1365,6 +1371,15 @@ picture > source {
   display: grid;
   align-content: start;
   gap: 12px;
+}
+
+/* The side player is a third as wide as the featured one, so its button is smaller. */
+.feature-side .yt-play {
+  width: clamp(52px, 4.6vw, 68px);
+}
+
+.feature-side .text-link {
+  justify-self: start;
 }
 
 .made {
@@ -3456,7 +3471,7 @@ html:has(.home) body {
     gap: 8px 18px;
   }
 
-  .id-meta span:last-child {
+  .id-meta span:nth-child(3) {
     display: none;
   }
 
