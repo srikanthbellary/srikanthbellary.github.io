@@ -4,6 +4,7 @@ import {
   albumsByRelease,
   featuredVideo,
   films,
+  hindi,
   leadFilm,
   maker,
   nextRelease,
@@ -339,7 +340,12 @@ export function FeaturedVideo() {
           <p className="made">{maker.madeWith}</p>
           {pending.hindiVideoId ? (
             <LiteYouTube id={pending.hindiVideoId} title={`${nextVideo.title}: ${nextVideo.kind.toLowerCase()}`} play={<Play size={24} />}>
-              <Picture art={albums[1].cover} sizes="(max-width: 900px) 92vw, 26vw" alt={`${nextVideo.title}: video still`} />
+              <Picture
+                className="yt-cover"
+                art={hindi.cover}
+                sizes="(max-width: 900px) 92vw, 26vw"
+                alt={`${nextVideo.title}: album cover`}
+              />
             </LiteYouTube>
           ) : (
             <div className="pending-video">
@@ -352,7 +358,17 @@ export function FeaturedVideo() {
               </span>
             </div>
           )}
-          <Labels items={["Next video", nextVideo.title]} />
+          <Labels items={pending.hindiVideoId ? [nextVideo.kind, nextVideo.title, maker.mark] : ["Next video", nextVideo.title]} />
+          {pending.hindiVideoId ? (
+            <a
+              className="text-link"
+              href={youtube.watch(pending.hindiVideoId)}
+              rel="noreferrer"
+              aria-label={`Watch ${nextVideo.title} on YouTube`}
+            >
+              Watch on YouTube <ArrowUpRight size={14} />
+            </a>
+          ) : null}
         </aside>
       </div>
     </section>
